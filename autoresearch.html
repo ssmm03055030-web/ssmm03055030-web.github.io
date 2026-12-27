@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoResearch | 물류 AI 연구 기록</title><meta name="description" content="물류기업의 데이터로 언어모델을 학습시키고, 그 방법을 AI가 스스로 고쳐 나가게 하는 연구">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="site" href="index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="autoresearch.html" aria-current=page>AutoResearch</a><a href="palantir.html">Palantir</a><a href="math-llm.html">수학과 LLM</a><a href="projects.html">프로젝트</a><a href="archive.html">전체 글</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="page article"><article><h1>AutoResearch</h1><p class="lead">물류기업의 데이터로 언어모델을 학습시키고, 그 방법을 AI가 스스로 고쳐 나가게 하는 연구</p><div class="body"><h2 id="연구-방향">연구 방향</h2>
+<p>물류기업에는 주문을 처리하고, 배차를 바꾸고, 예외를 해결한 기록이 쌓인다. 이 기록으로 언어모델을 학습시키면 그 기업의 일에 맞는 모델을 만들 수 있다.</p>
+<p>학습하는 동안 모델의 파라미터가 어떻게 바뀌는지, 더 나은 학습 방법을 AI가 스스로 찾게 할 수 있는지 알고 싶다. Palantir가 공개한 AutoResearch 문서를 읽고 이 주제를 잡았다.</p>
+<figure><ol class="flow"><li><b>업무 고르기</b><span>무엇을 잘하게 할지</span></li><li><b>자료 고르기</b><span>온톨로지에서 관련 기록</span></li><li><b>학습 신호 만들기</b><span>예제, 정답, 평가</span><em>어떤 기록이 학습 예제가 되는가</em></li><li><b>학습 방법 탐색</b><span>데이터 배합, 기법, 설정</span><em>파라미터 안에서 무엇이 바뀌는가</em></li><li><b>배포와 반복</b><span>좋은 모델을 남기고 다시</span><em>실패를 보고 다음을 어떻게 고르는가</em></li></ol><figcaption><b>그림 1</b>Palantir 문서의 다섯 단계를 줄여 옮기고, 궁금한 점을 붙인 그림</figcaption></figure>
+
+<h2 id="연구-질문">연구 질문</h2>
+<ul>
+<li>기업의 어떤 기록이 학습 예제가 되는가</li>
+<li>튜닝할 때 모델의 파라미터에서 무엇이 바뀌는가</li>
+<li>AI는 실패를 보고 다음 방법을 어떤 원리로 고르는가</li>
+<li>실제로 재면 성능이 얼마나 나오는가</li>
+</ul>
+<h2 id="출발점이-된-자료">출발점이 된 자료</h2>
+<p><a href="https://www.palantir.com/assets/xrfr7uokpv1b/71GBpNOzMizxDnonP5d7ea/67a9967e58df7b8703269d0b60a33401/AutoResearch_and_the_Fine-Tuning_Ontology.pdf" rel="noopener">AutoResearch and the Fine-Tuning Ontology</a> (Palantir)</p>
+<p>회사가 낸 설명 자료이고, 문서에 나오는 숫자는 모두 가상이다. 그래서 실제 성능은 직접 재야 한다.</p>
+<h2 id="이어지는-작업">이어지는 작업</h2>
+<ul class="rows"><li><div class="r"><span class="d">2026.05</span><div><a class="t" href="projects/delivery-delay.html">공급망 배송 지연 예측과 설명</a><p>온톨로지를 모델에 넣는 방법을 세 가지로 나눠 성능을 비교했다.</p></div></div></li><li><div class="r"><span class="d">2026.10</span><div><a class="t" href="projects/llm-wiki.html">논문 98편을 LLM 위키로 정리하기</a><p>모아 둔 논문 안에서만 LLM이 답하게 하고, 배송 메모를 판단하는 방법을 제안했다.</p></div></div></li></ul>
+
+<h2 id="지금-단계">지금 단계</h2>
+<p>기초를 공부하면서 첫 실험을 준비하고 있다. 실험 결과는 아직 없다.</p></div></article><aside class="side"><nav aria-label="차례"><b>차례</b><a href="#연구-방향">연구 방향</a><a href="#연구-질문">연구 질문</a><a href="#출발점이-된-자료">출발점이 된 자료</a><a href="#이어지는-작업">이어지는 작업</a><a href="#지금-단계">지금 단계</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<script src="assets/site.js"></script></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시각장애인의 버스 승하차를 돕는 AIoT 시스템 | 물류 AI 연구 기록</title><meta name="description" content="정류장에서 버스를 예약하고, 스마트글래스가 문, 단말기, 빈 좌석, 하차벨을 찾아 알려 주는 시스템">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>시각장애인의 버스 승하차를 돕는 AIoT 시스템</h1><p class="lead">정류장에서 버스를 예약하고, 스마트글래스가 문, 단말기, 빈 좌석, 하차벨을 찾아 알려 주는 시스템</p>
+<dl class="meta"><dt>기간</dt><dd>2025년 2학기</dd><dt>구분</dt><dd>학부, 종합설계, 학회 발표</dd><dt>활동</dt><dd>인하대학교 컴퓨터공학과 종합설계, 한국ITS학회 추계학술대회</dd><dt>제목</dt><dd>AIoT 기반 시각장애인 버스 승하차 보조 시스템 개발</dd><dt>팀</dt><dd>V.J. 에지컴 4인 (AI 2인, 임베디드 2인)</dd><dt>담당</dt><dd>AI 개발 (스마트글래스의 물체 탐지와 번호 인식)</dd><dt>수상</dt><dd>대상 (인하대학교 총장상, 2025.12.15), 우수상 (한국ITS학회 회장상, 2025.10.31)</dd><dt>사용 기술</dt><dd>Python, YOLO11, EasyOCR, NVIDIA Jetson Orin Nano, ESP32, LoRa</dd></dl><div class="body"><h2 id="문제">문제</h2>
+<p>시각장애인은 버스 번호를 확인하고, 문을 찾고, 카드를 대고, 빈 좌석에 앉고, 하차벨을 누르는 단계마다 어려움을 겪는다. 기존 서비스는 대부분 버스에 타는 순간 끝난다. 타기 전부터 내릴 때까지 이어서 돕는 시스템을 만들었다.</p>
+<figure><a href="../assets/aiot-bus/01-concept.jpg" title="크게 보기"><img src="../assets/aiot-bus/01-concept.jpg" alt="스마트글래스를 쓴 시각장애인이 점자 키패드로 511번 버스를 예약하고 LoRa로 버스에 알림이 가는 과정을 번호로 표시한 일러스트" loading="lazy"></a><figcaption><b>그림 1</b>시스템 개념 그림. 생성형 AI로 그렸고 실제 화면이 아니다</figcaption></figure>
+
+<h2 id="구성">구성</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>모듈</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정류장</td>
+<td>점자 키패드로 버스를 예약하고 도착 정보를 음성으로 안내</td>
+</tr>
+<tr>
+<td>버스</td>
+<td>예약된 정류장을 LCD에 표시해 기사에게 알림</td>
+</tr>
+<tr>
+<td>스마트글래스</td>
+<td>카메라로 문, 카드 단말기, 빈 좌석, 하차벨을 찾아 음성과 진동으로 안내</td>
+</tr>
+</tbody>
+</table></div>
+<p>정류장과 버스는 장거리 저전력 무선(LoRa)으로 통신한다. 스마트폰을 쓰기 어려운 사용자를 생각해 앱 대신 점자 키패드를 썼다.</p>
+<figure><a href="../assets/aiot-bus/03-demo-call-lcd.jpg" title="크게 보기"><img src="../assets/aiot-bus/03-demo-call-lcd.jpg" alt="왼쪽은 LCD에 BUS STOP 1 CALL이 뜬 버스 모듈, 오른쪽은 손으로 키패드를 누르는 정류장 모듈 사진" loading="lazy"></a><figcaption><b>그림 2</b>정류장 키패드로 예약하자 버스 화면의 BUS STOP 1 옆에 CALL이 표시됐다</figcaption></figure>
+
+<h2 id="스마트글래스의-시각-인식">스마트글래스의 시각 인식</h2>
+<p>버스 안팎의 물체는 추가 학습한 YOLO11로 찾고, 번호는 EasyOCR로 읽는다. 사용자가 버튼으로 버스, 문, 단말기, 좌석, 하차벨 가운데 하나를 고르면 그것만 찾는다. 대상이 왼쪽에 있으면 왼쪽, 오른쪽에 있으면 오른쪽 진동 모터가 울리고, 이름과 거리는 음성으로 나온다.</p>
+<p>통신이 느려도 안내가 끊기지 않도록 인식은 안경에 연결된 소형 컴퓨터(Jetson)에서 처리한다.</p>
+<figure><a href="../assets/aiot-bus/02-vision-process.jpg" title="크게 보기"><img src="../assets/aiot-bus/02-vision-process.jpg" alt="물리 버튼, 전방 카메라, 초음파 센서 입력이 YOLOv11과 OCR을 거쳐 버스 번호, 문, 카드 단말기, 빈 좌석, 하차벨을 인식하고 진동과 음성으로 안내하는 순서도" loading="lazy"></a><figcaption><b>그림 3</b>버튼, 카메라, 초음파 입력이 음성과 진동 안내로 바뀌는 과정</figcaption></figure>
+
+<figure><div class="pair"><a href="../assets/aiot-bus/05-demo-seat.jpg" title="크게 보기"><img src="../assets/aiot-bus/05-demo-seat.jpg" alt="분홍색 버스 좌석에 초록색 탐지 상자가 그려지고 초음파 거리 200.3cm가 표시된 카메라 화면" loading="lazy"></a><a href="../assets/aiot-bus/04-demo-stop-bell.jpg" title="크게 보기"><img src="../assets/aiot-bus/04-demo-stop-bell.jpg" alt="버스 기둥의 STOP 하차벨에 초록색 탐지 상자가 그려지고 초음파 거리 38.7cm가 표시된 카메라 화면" loading="lazy"></a></div><figcaption><b>그림 4</b>시연 영상에서 빈 좌석과 하차벨을 찾은 장면</figcaption></figure>
+
+<h2 id="결과">결과</h2>
+<p>예약과 취소, 다섯 가지 물체의 탐지까지 시연에서 동작했다. 인하대학교 총장상 대상과 한국ITS학회 우수상을 받았고, 프로그램 등록을 신청했다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2026.12</span><div><a class="t" href="../projects/robot-video-privacy.html">배송 로봇 영상에서 얼굴 가리고 거리와 속도 재기</a><p>배송 로봇 연구에 쓸 영상에서 얼굴을 가리고도 보행자의 거리와 속도를 잴 수 있는지 확인한 연구</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="aquen.html"><span>이전 기록</span><b>코일을 싣는 조립식 플라스틱 파렛트</b></a></div><div class="n"><a href="delivery-delay.html"><span>다음 기록</span><b>공급망 배송 지연 예측과 설명</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#구성">구성</a><a href="#스마트글래스의-시각-인식">스마트글래스의 시각 인식</a><a href="#결과">결과</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<script src="../assets/site.js"></script></body></html>

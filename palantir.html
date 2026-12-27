@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palantir | 물류 AI 연구 기록</title><meta name="description" content="Palantir Foundry와 AIP로 만들어 본 것들">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="site" href="index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="autoresearch.html">AutoResearch</a><a href="palantir.html" aria-current=page>Palantir</a><a href="math-llm.html">수학과 LLM</a><a href="projects.html">프로젝트</a><a href="archive.html">전체 글</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="page article"><article><h1>Palantir</h1><p class="lead">Palantir Foundry와 AIP로 만들어 본 것들</p><div class="body"><h2 id="어디에-썼나">어디에 썼나</h2>
+<ul class="rows"><li><div class="r"><span class="d">2026.05</span><div><a class="t" href="projects/delivery-delay.html">공급망 배송 지연 예측과 설명</a><p>2026 한국로지스틱스학회 발표 연구. 온톨로지를 등록하고, 예측 이유를 설명하는 LLM 함수를 만들었다.</p></div></div></li><li><div class="r"><span class="d">2026.11</span><div><a class="t" href="projects/airline-delay.html">내일 늦을 항공편을 미리 고르는 온톨로지</a><p>공개 항공 데이터로 파이프라인, 예측, 담당자 화면, 챗봇까지 한 번에 이어 봤다.</p></div></div></li></ul>
+
+<figure><a href="assets/palantir/foundry-lineage.jpg" title="크게 보기"><img src="assets/palantir/foundry-lineage.jpg" alt="BTS 원본 표가 정제와 특성 계산을 거쳐 항공 지연 위험 예측 표로 이어지는 그래프" loading="lazy"></a><figcaption><b>그림 1</b>항공 지연 실습에서 원본 표가 예측 객체까지 이어지는 흐름 (Data Lineage 화면)</figcaption></figure>
+
+<h2 id="사용한-기능">사용한 기능</h2>
+<p>기능 이름을 누르면 공식 문서로 간다.</p>
+<p><strong>데이터와 코드</strong></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>기능</th>
+<th>쓴 곳</th>
+<th>기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/code-workspaces/overview" rel="noopener">Code Workspaces</a></td>
+<td>Jupyter에서 주문 180,519행을 읽고 과거 지연율 계산</td>
+<td><a href="projects/delivery-delay.html">배송 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/transforms-python/overview" rel="noopener">Python transforms</a></td>
+<td>원본 표 하나를 객체별 표 10개로 분리</td>
+<td><a href="projects/delivery-delay.html">배송 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/pipeline-builder/overview" rel="noopener">Pipeline Builder</a></td>
+<td>항공편 104만 행을 예측용 표로 정리</td>
+<td><a href="projects/airline-delay.html">항공 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/contour/overview" rel="noopener">Contour</a></td>
+<td>링크를 만들기 전에 같은 기체의 그날 운항 순번별 지연율 확인</td>
+<td><a href="projects/airline-delay.html">항공 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/data-lineage/overview" rel="noopener">Data Lineage</a></td>
+<td>예측값이 어느 원본에서 왔는지 추적</td>
+<td><a href="projects/airline-delay.html">항공 지연</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>온톨로지와 화면</strong></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>기능</th>
+<th>쓴 곳</th>
+<th>기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/ontology-manager/overview" rel="noopener">Ontology Manager</a></td>
+<td>객체 타입 10개와 링크 타입 10개를 직접 등록</td>
+<td><a href="projects/delivery-delay.html">배송 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/action-types/overview" rel="noopener">Action types</a></td>
+<td>사전 조치 등록, 예측 검토 등록</td>
+<td><a href="projects/airline-delay.html">항공 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/workshop/overview" rel="noopener">Workshop</a></td>
+<td>다음 날 출발편을 지연 위험 순서로 점검하는 화면</td>
+<td><a href="projects/airline-delay.html">항공 지연</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AIP와 AI 도구</strong></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>기능</th>
+<th>쓴 곳</th>
+<th>기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/logic/overview" rel="noopener">AIP Logic</a></td>
+<td>예측 이유를 설명하는 함수 두 개</td>
+<td><a href="projects/delivery-delay.html">배송 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/aip-evals/overview" rel="noopener">AIP Evals</a></td>
+<td>함수마다 설명 30건을 모음. 집계는 따로 계산</td>
+<td><a href="projects/delivery-delay.html">배송 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/chatbot-studio/overview" rel="noopener">AIP Chatbot Studio</a></td>
+<td>지연 위험이 큰 항공편과 그 근거를 답하는 챗봇</td>
+<td><a href="projects/airline-delay.html">항공 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/ai-fde/overview" rel="noopener">AI FDE</a></td>
+<td>파이프라인, 분석 그래프, 화면 제작을 맡김</td>
+<td><a href="projects/airline-delay.html">항공 지연</a></td>
+</tr>
+<tr>
+<td><a href="https://www.palantir.com/docs/foundry/palantir-mcp/overview" rel="noopener">Palantir MCP</a></td>
+<td>Claude Code에서 온톨로지와 코드 저장소 작업</td>
+<td><a href="projects/airline-delay.html">항공 지연</a></td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="assets/palantir/foundry-chatbot.jpg" title="크게 보기"><img src="assets/palantir/foundry-chatbot.jpg" alt="보스턴 출발 지연 위험 상위 다섯 편의 편명, 노선, 예정 시각, 위험 점수, 직전 편을 표로 답한 챗봇 화면" loading="lazy"></a><figcaption><b>그림 2</b>항공 지연 챗봇의 답. 객체를 SQL로 조회해 표로 정리한다</figcaption></figure>
+
+<h2 id="막혔던-곳">막혔던 곳</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>언제</th>
+<th>무엇이</th>
+<th>어떻게 풀었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">2026.05</td>
+<td>링크 방향을 반대로 만듦</td>
+<td>객체와 링크를 처음부터 다시 구성</td>
+</tr>
+<tr>
+<td class="nw">2026.07</td>
+<td>모델 학습이 메모리 부족으로 멈춤</td>
+<td>모델마다 작업을 나누고, 결과의 병합과 검사만 따로 둠</td>
+</tr>
+<tr>
+<td class="nw">2026.07</td>
+<td>CSV의 빈칸 때문에 객체가 하나도 생기지 않음</td>
+<td>빈칸 없는 파일로 데이터셋을 새로 만듦</td>
+</tr>
+<tr>
+<td class="nw">2026.10</td>
+<td>AIP Logic 함수가 앱에서 보이지 않음</td>
+<td>저장과 게시가 따로라는 것을 확인하고 게시</td>
+</tr>
+<tr>
+<td class="nw">2026.11</td>
+<td>액션을 실행하면 설정 오류가 남</td>
+<td>객체 타입의 편집 허용을 켬</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="AI-도구를-쓴-범위">AI 도구를 쓴 범위</h2>
+<p>2026년 5월 학회 연구에서는 객체와 링크를 화면에서 직접 만들었다. 7월부터는 Palantir MCP를 썼고, 11월에는 AI FDE도 함께 썼다. 풀 문제를 정하고, 요청문을 쓰고, 결과를 원본과 대조하는 일은 직접 했고, Foundry 안의 조작과 코드 작성은 많은 부분을 AI에 맡겼다.</p>
+<h2 id="교육">교육</h2>
+<ul>
+<li>Foundry &amp; AIP Builder Foundations Quiz 배지 (2026.04.22)</li>
+<li>Palantir Learn 과정 네 개 실습 (2026.11, 조작은 AI가 많이 대신함): 주문 데이터 통합, 첫 애플리케이션, 첫 온톨로지, 문서 지식그래프</li>
+</ul></div></article><aside class="side"><nav aria-label="차례"><b>차례</b><a href="#어디에-썼나">어디에 썼나</a><a href="#사용한-기능">사용한 기능</a><a href="#막혔던-곳">막혔던 곳</a><a href="#AI-도구를-쓴-범위">AI 도구를 쓴 범위</a><a href="#교육">교육</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<script src="assets/site.js"></script></body></html>

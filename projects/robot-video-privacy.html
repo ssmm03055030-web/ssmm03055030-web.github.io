@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배송 로봇 영상에서 얼굴 가리고 거리와 속도 재기 | 물류 AI 연구 기록</title><meta name="description" content="배송 로봇 연구에 쓸 영상에서 얼굴을 가리고도 보행자의 거리와 속도를 잴 수 있는지 확인한 연구">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>배송 로봇 영상에서 얼굴 가리고 거리와 속도 재기</h1><p class="lead">배송 로봇 연구에 쓸 영상에서 얼굴을 가리고도 보행자의 거리와 속도를 잴 수 있는지 확인한 연구</p>
+<dl class="meta"><dt>기간</dt><dd>2026.04 ~ 2026.12</dd><dt>구분</dt><dd>대학원, 연구 과제</dd><dt>활동</dt><dd>인하대학교 학술연구회 「앤트맨」</dd><dt>제목</dt><dd>모바일 배송 로봇 영상의 보행자 영향 분석 활용성 연구: YOLO 기반 자동 비식별화와 거리·속도 측정</dd><dt>팀</dt><dd>3인 (팀장), 지도교수 1인</dd><dt>담당</dt><dd>팀장, 실험 구현과 분석</dd><dt>사용 기술</dt><dd>Python, YOLO11, ByteTrack, YuNet, OpenCV</dd></dl><div class="body"><h2 id="문제">문제</h2>
+<p>배송 로봇이 보행자에게 주는 영향을 연구하려면 사람이 찍힌 영상이 필요하다. 얼굴이 남아 있으면 영상을 보관하고 나누기 어렵다. 얼굴을 가린 뒤에도 거리와 속도를 잴 수 있어야 연구에 쓸 수 있다.</p>
+<h2 id="방법">방법</h2>
+<p>광장과 상점가, 감시카메라의 공개 영상으로 시험했다. 자세 모델이 머리 위치를 찾고, 놓친 사람은 사람 검출 모델과 추적으로 채운다.</p>
+<figure><ol class="flow"><li><b>자세 모델</b><span>머리 위치 계산</span></li><li><b>사람 검출</b><span>놓친 사람 보충</span></li><li><b>추적</b><span>놓친 프레임 메우기</span></li><li><b>가리기</b><span>네모, 타원, 블러</span></li><li><b>검사</b><span>다른 검출기로 확인</span></li></ol><figcaption><b>그림 1</b>얼굴을 가리고 검사하는 순서</figcaption></figure>
+
+<p>평가는 가리는 데 쓰지 않은 다른 얼굴 검출기로 했다. 같은 모델로 채점하면 그 모델이 놓친 얼굴이 드러나지 않는다.</p>
+<h2 id="결과">결과</h2>
+<figure><div class="chart" style="--lab:7.4rem;--val:3.6rem"><p class="ct">가린 영상에서 얼굴이 다시 검출된 비율</p><p class="cs">광장 영상의 얼굴 1,783개를 다른 검출기로 확인한 값이다.</p><div class="row"><span>가리기 전</span><div class="track" data-tip="가리기 전: 99%"><div class="grid"><i style="left:0.00%"></i><i style="left:25.00%"></i><i style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i></div><div class="bar ctx" style="width:99.40%"></div></div><span class="v">99%</span></div><div class="row"><span>자세 모델만</span><div class="track" data-tip="자세 모델만: 27%"><div class="grid"><i style="left:0.00%"></i><i style="left:25.00%"></i><i style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i></div><div class="bar" style="width:27.30%"></div></div><span class="v">27%</span></div><div class="row"><span>사람 검출 추가</span><div class="track" data-tip="사람 검출 추가: 2%"><div class="grid"><i style="left:0.00%"></i><i style="left:25.00%"></i><i style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i></div><div class="bar" style="width:1.70%"></div></div><span class="v">2%</span></div><div class="row"><span>추적 추가</span><div class="track" data-tip="추적 추가: 1%"><div class="grid"><i style="left:0.00%"></i><i style="left:25.00%"></i><i style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i></div><div class="bar" style="width:0.60%"></div></div><span class="v">1%</span></div><div class="row" aria-hidden="true" style="min-height:0"><span></span><div class="axis"><span style="left:0.00%">0%</span><span style="left:25.00%">25%</span><span style="left:50.00%">50%</span><span style="left:75.00%">75%</span><span style="left:100.00%">100%</span></div><span></span></div></div><figcaption><b>그림 2</b>단계를 더할 때마다 줄어든 얼굴 재검출 비율</figcaption></figure>
+
+<ul>
+<li><strong>얼굴 가리기</strong>: 검출기가 얼굴을 찾은 비율이 90% 이상에서 1% 아래로 감소. 감시카메라 영상을 약하게 모자이크했을 때는 얼굴의 절반이 다시 검출돼 검은 도형이 더 안전</li>
+<li><strong>거리</strong>: 카메라의 높이와 각도를 알면 기준값과 2% 안쪽 차이. 얼굴을 가린 뒤에도 거의 같은 값</li>
+<li><strong>속도</strong>: 걷는 속도는 기준값과 0.1~0.2 m/s 차이</li>
+</ul>
+<p>작은 모델을 쓰고 입력 크기를 절반으로 줄이니 처리 속도가 초당 약 3장에서 17장으로 빨라졌지만, 덜 가려진 얼굴이 늘었다.</p>
+<p>모두 공개 영상으로 얻은 값이다. 로봇이 직접 찍은 영상으로는 아직 시험하지 않았다. 실험 코드는 생성형 AI 도구로 작성했다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2025.12</span><div><a class="t" href="../projects/aiot-bus.html">시각장애인의 버스 승하차를 돕는 AIoT 시스템</a><p>정류장에서 버스를 예약하고, 스마트글래스가 문, 단말기, 빈 좌석, 하차벨을 찾아 알려 주는 시스템</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="airline-delay.html"><span>이전 기록</span><b>내일 늦을 항공편을 미리 고르는 온톨로지</b></a></div><div class="n"></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#방법">방법</a><a href="#결과">결과</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<script src="../assets/site.js"></script></body></html>

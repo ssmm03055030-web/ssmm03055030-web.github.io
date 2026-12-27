@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>논문 98편을 LLM 위키로 정리하기 | 물류 AI 연구 기록</title><meta name="description" content="모아 둔 논문 안에서만 LLM이 답하도록 규칙을 정한 논문 위키와, 배송 메모 판단 제안">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>논문 98편을 LLM 위키로 정리하기</h1><p class="lead">모아 둔 논문 안에서만 LLM이 답하도록 규칙을 정한 논문 위키와, 배송 메모 판단 제안</p>
+<dl class="meta"><dt>기간</dt><dd>2026.06 ~ 2026.10</dd><dt>구분</dt><dd>대학원, 개인 작업, 수업 과제</dd><dt>활동</dt><dd>개인 연구, 「에이전틱 AI와 스마트물류」 수업</dd><dt>팀</dt><dd>개인</dd><dt>담당</dt><dd>규칙 설계, 운영</dd><dt>사용 기술</dt><dd>Claude Code, Marker, Python, PyMuPDF, Obsidian</dd></dl><div class="body"><h2 id="만든-이유">만든 이유</h2>
+<p>LLM에 논문을 물으면 없는 내용을 그럴듯하게 답할 때가 있다. 모아 둔 논문 안에서만 답하게 하고, 문장마다 어느 논문에서 나왔는지 따라갈 수 있게 위키를 만들었다. Karpathy의 LLM Wiki 방식을 따랐다.</p>
+<h2 id="구조">구조</h2>
+<figure><ol class="flow"><li><b>PDF</b><span>원본</span></li><li><b>전문</b><span>고치지 않는 기준</span></li><li><b>요약</b><span>논문마다 하나</span></li><li><b>영어·한국어 페이지</b><span>분류와 링크</span></li><li><b>목차</b><span>자동 갱신</span></li></ol><figcaption><b>그림 1</b>논문 한 편이 위키에 들어가는 순서</figcaption></figure>
+
+<p>PDF에서 뽑은 전문은 고치지 않는다. 요약과 위키 페이지는 LLM이 쓰고, 틀린 곳이 보이면 전문과 대조한다.</p>
+<ol>
+<li>웹 검색을 하지 않는다.</li>
+<li>위키를 먼저 보고 답한다.</li>
+<li>부족하면 전문을 다시 읽는다.</li>
+<li>가진 논문에 없으면 없다고 답한다.</li>
+</ol>
+<p>명령 하나로 요약, 영어 페이지, 한국어 페이지, 목차가 이어서 만들어진다. 한 달 반 동안 물류, 온톨로지, 설명 가능한 AI 등 논문 98편이 쌓였다.</p>
+<h2 id="배송-메모-판단-제안">배송 메모 판단 제안</h2>
+<p>수업 과제에서는 고객이 직접 쓴 배송 메모를 다뤘다. '경비실 위탁 금지' 같은 문장은 바코드나 상품코드로 처리할 수 없다. 메모를 장소, 금지 행동, 연락 방법, 출입 정보, 상품 조건으로 나누고, 조건이 있으면 기사 단말기에 경고를 띄우는 안이다.</p>
+<figure><a href="../assets/llm-wiki/01-delivery-memo-proposal.jpg" title="크게 보기"><img src="../assets/llm-wiki/01-delivery-memo-proposal.jpg" alt="배송 메모의 문제 사례 두 가지, 참/거짓과 선택 질문으로 판단하는 방식, 기대 효과, 효과 수치가 아직 없다는 한계를 정리한 슬라이드" loading="lazy"></a><figcaption><b>그림 2</b>배송 메모 판단 제안. 구현 전 단계이며 효과는 재지 않았다</figcaption></figure>
+
+<p>글을 길게 만드는 모델 대신 정해진 질문에 답과 확률만 내는 작은 모델을 쓰자고 했다. 주문마다 붙는 짧은 글이라 속도와 비용이 중요하기 때문이다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="ko-nect.html"><span>이전 기록</span><b>KTX 특송의 양 끝 구간을 시민이 잇는 배송 기획</b></a></div><div class="n"><a href="airline-delay.html"><span>다음 기록</span><b>내일 늦을 항공편을 미리 고르는 온톨로지</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#만든-이유">만든 이유</a><a href="#구조">구조</a><a href="#배송-메모-판단-제안">배송 메모 판단 제안</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<script src="../assets/site.js"></script></body></html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="24" fill="#1f2328">
+<rect width="640" height="400" fill="#fbfaf7"/>
+<g stroke="#b9bdb9" stroke-width="2.5" fill="none"><path d="M128 92 L306 196"/><path d="M128 308 L306 204"/><path d="M320 200 L320 78"/><path d="M320 200 L320 322"/></g>
+<path d="M334 200 H494" stroke="#0b7a53" stroke-width="4" fill="none"/><path d="M482 190 L498 200 L482 210" stroke="#0b7a53" stroke-width="4" fill="none"/>
+<g text-anchor="middle"><g fill="#fff" stroke="#6b727a" stroke-width="2.5"><circle cx="120" cy="88" r="46"/><circle cx="120" cy="312" r="46"/><circle cx="320" cy="68" r="46"/><circle cx="320" cy="332" r="46"/></g>
+<circle cx="320" cy="200" r="54" fill="#fff" stroke="#0b7a53" stroke-width="4"/><circle cx="552" cy="200" r="54" fill="#0b7a53"/>
+<text x="120" y="96">고객</text><text x="120" y="320">상품</text><text x="320" y="76">지역</text><text x="320" y="340" font-size="21">배송방식</text><text x="320" y="209" font-weight="700" font-size="26">주문</text><text x="552" y="209" fill="#fff" font-weight="700" font-size="26">지연</text></g></svg>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대중교통을 먼저 보내는 길찾기 | 물류 AI 연구 기록</title><meta name="description" content="물류센터 로봇 연구에서 힌트를 얻어, 길찾기 비용을 전체 탑승자 기준으로 계산하자는 제안">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>대중교통을 먼저 보내는 길찾기</h1><p class="lead">물류센터 로봇 연구에서 힌트를 얻어, 길찾기 비용을 전체 탑승자 기준으로 계산하자는 제안</p>
+<dl class="meta"><dt>기간</dt><dd>2024.03</dd><dt>구분</dt><dd>학부, 공모전</dd><dt>활동</dt><dd>제15회 대한교통학회 장학생선발대회</dd><dt>제목</dt><dd>메가시티의 난제, 물류렌즈로 본 광역교통</dd><dt>팀</dt><dd>개인</dd><dt>담당</dt><dd>문제 정의, 문헌 검토, 제안서와 발표</dd><dt>수상</dt><dd>입상 (대한교통학회 회장상, 2024.03.28)</dd></dl><div class="body"><h2 id="문제">문제</h2>
+<p>내비게이션은 운전자 한 사람의 이동시간을 줄인다. 40명이 탄 버스와 혼자 탄 승용차를 같은 한 대로 계산한다. 도시 전체로 보면 버스를 먼저 보내는 편이 나을 수 있다.</p>
+<h2 id="제안">제안</h2>
+<p>아마존 로보틱스 연구진은 로봇 분류센터에서 분류 위치를 정할 때 배송지 하나보다 전체의 가치를 높이는 방법을 제안했다(Shen 외, 2023). 이 생각을 도로로 옮겨 제안했다.</p>
+<figure><a href="../assets/megacity/01-cost-redefinition.jpg" title="크게 보기"><img src="../assets/megacity/01-cost-redefinition.jpg" alt="비용 재정의라는 원 아래에 탑승자 수를 추가로 반영하는 상자와 전체 탑승자 비용의 총합을 쓰는 상자가 더하기 기호로 이어져 있다" loading="lazy"></a><figcaption><b>그림 1</b>비용에 탑승자 수를 넣고, 차량별 비용 대신 전체 탑승자 비용의 합을 쓴다</figcaption></figure>
+
+<p>도로는 물류센터보다 넓고 목적지가 계속 늘어난다. 그래서 계산할 범위와 시간을 따로 정하자고 했다. 범위는 통행이 많은 구간이나 대중교통 노선을 예로 들었다.</p>
+<figure><a href="../assets/megacity/02-space-redefinition.jpg" title="크게 보기"><img src="../assets/megacity/02-space-redefinition.jpg" alt="아마존 물류센터의 조건, 도로의 현재 실정, 해결 방안을 차례로 적은 글상자 세 개가 위에서 아래로 놓여 있다" loading="lazy"></a><figcaption><b>그림 2</b>도로에 맞춰 계산 범위를 다시 정하는 방법</figcaption></figure>
+
+<p>문헌을 검토해 만든 개념 제안이다. 대한교통학회 장학생선발대회에서 입상했다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2023.11</span><div><a class="t" href="../projects/metro-parcel.html">지하철 2호선으로 택배 나르기</a><p>여객열차 사이로 화물열차를 보내고, 역 근처 지하 도킹스테이션에서 로봇과 트럭으로 옮기는 택배 운송 제안</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="metro-parcel.html"><span>이전 기록</span><b>지하철 2호선으로 택배 나르기</b></a></div><div class="n"><a href="safetify.html"><span>다음 기록</span><b>일반 화물도 싣는 코일 전용 트레일러 설계안</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#제안">제안</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<script src="../assets/site.js"></script></body></html>

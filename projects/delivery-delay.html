@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공급망 배송 지연 예측과 설명 | 물류 AI 연구 기록</title><meta name="description" content="배송이 끝나야 아는 값을 빼고 지연을 예측한 뒤, 그 이유를 업무 용어로 설명한 연구">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>공급망 배송 지연 예측과 설명</h1><p class="lead">배송이 끝나야 아는 값을 빼고 지연을 예측한 뒤, 그 이유를 업무 용어로 설명한 연구</p>
+<dl class="meta"><dt>기간</dt><dd>2026.04 ~ 2026.05</dd><dt>구분</dt><dd>대학원, 학회 발표</dd><dt>활동</dt><dd>2026 한국로지스틱스학회 춘계학술대회</dd><dt>제목</dt><dd>온톨로지 기반 머신러닝과 설명 가능한 AI 적용 연구 : 공급망 배송 지연 예측 사례</dd><dt>팀</dt><dd>김성민, 남대식 교수(교신저자)</dd><dt>담당</dt><dd>주저자, 구두 발표</dd><dt>수상</dt><dd>최우수 논문상 (한국로지스틱스학회장, 2026.05.22)</dd><dt>사용 기술</dt><dd>Python, XGBoost, SHAP, Node2Vec, Palantir Foundry, AIP Logic</dd></dl><div class="body"><h2 id="문제">문제</h2>
+<p>배송이 늦을지 맞히는 모델은 많지만 왜 늦는지는 잘 알려 주지 않는다. 공개 데이터 DataCo를 쓴 연구에는 정확도 97~99%도 자주 나온다. 실제 배송일처럼 배송이 끝나야 아는 값을 입력에 넣은 영향으로 보였다.</p>
+<p>이런 값을 빼고 다시 예측하고, 예측 이유를 고객, 지역, 배송방식 같은 말로 설명하기로 했다.</p>
+<h2 id="정답이-새는-변수-제거">정답이 새는 변수 제거</h2>
+<p>18만여 건의 주문 기록에서 배송 뒤에 정해지는 변수와 취소, 사기 의심 주문을 뺐다. 남은 17만여 건은 날짜순으로 나눠 앞 기간으로 학습하고 뒤 기간으로 평가했다.</p>
+<figure><a href="../assets/delivery-delay/01-leakage-steps-and-models.jpg" title="크게 보기"><img src="../assets/delivery-delay/01-leakage-steps-and-models.jpg" alt="위쪽은 사후 데이터 제거, Gray zone 제거, 행 필터링, 시간순 분할의 네 단계이고, 아래쪽은 Baseline 50개, V1 40개, V2 42개, V3 146개 피처를 비교한 상자 그림" loading="lazy"></a><figcaption><b>그림 1</b>정답 누수를 막는 전처리 네 단계(위), 비교한 네 모델의 구성(아래)</figcaption></figure>
+
+<h2 id="온톨로지-설계">온톨로지 설계</h2>
+<p>주문, 고객, 운송, 배송방식, 지역 등을 객체로, 서로의 관계를 링크로 정해 Palantir Foundry에 등록했다. LLM이 낸 후보를 하나씩 검토해 객체 타입 10개와 링크 타입 10개를 골랐다. 이 구조를 모델에 넣는 방법은 세 가지로 나눴다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>온톨로지를 쓴 방식</th>
+<th style="text-align: right;">변수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>쓰지 않음</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>V1</td>
+<td>고객, 지역, 배송방식별 과거 지연율</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>배송방식과 지역, 카테고리를 엮은 지연율</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>관계를 그래프로 바꿔 만든 임베딩</td>
+<td style="text-align: right;">146</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="결과">결과</h2>
+<p>배송 뒤에 정해지는 변수를 뺀 조건에서 네 모델의 AUC는 0.77~0.78이었다. 변수를 40개만 쓴 V1이 가장 높았다.</p>
+<p>모델 사이의 차이가 작아 온톨로지 덕분이라고 단정하기는 이르다. DataCo는 합성 데이터로 보여 실제 기업 데이터로 다시 확인할 필요가 있다.</p>
+<h2 id="예측-이유를-문장으로">예측 이유를 문장으로</h2>
+<p>각 변수가 예측에 준 영향(SHAP)을 온톨로지 객체별로 묶고, AIP Logic으로 설명문을 만들었다.</p>
+<figure><a href="../assets/delivery-delay/03-llm-explain-variable.jpg" title="크게 보기"><img src="../assets/delivery-delay/03-llm-explain-variable.jpg" alt="지연 위험 65.7%의 이유를 예정 배송 일수, 결제 방식, 고객 위치, 유럽 시장, 표준 배송 여부로 설명한 LLM 출력 화면" loading="lazy"></a><figcaption><b>그림 2</b>변수를 기준으로 만든 설명</figcaption></figure>
+
+<figure><a href="../assets/delivery-delay/04-llm-explain-object.jpg" title="크게 보기"><img src="../assets/delivery-delay/04-llm-explain-object.jpg" alt="지연 위험 41%의 이유를 Customer 객체의 과거 지연 이력과 ShippingMode 객체의 과거 지연율로 설명한 LLM 출력 화면" loading="lazy"></a><figcaption><b>그림 3</b>객체를 기준으로 만든 설명. 같은 배송 건이지만 예측 모델이 달라 위험도 값이 다르다</figcaption></figure>
+
+<p>온톨로지 등록과 설명 생성은 Foundry와 AIP에서, 모델 비교는 Python으로 했다. 코드 구현에는 AI 코딩 도구를 썼다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2026.11</span><div><a class="t" href="../projects/airline-delay.html">내일 늦을 항공편을 미리 고르는 온톨로지</a><p>전날 저녁에 지연 위험이 큰 항공편을 골라 미리 조치하는 업무를 정하고, 그 결정에 필요한 온톨로지와 화면을 만든 실습</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="aiot-bus.html"><span>이전 기록</span><b>시각장애인의 버스 승하차를 돕는 AIoT 시스템</b></a></div><div class="n"><a href="ko-nect.html"><span>다음 기록</span><b>KTX 특송의 양 끝 구간을 시민이 잇는 배송 기획</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#정답이-새는-변수-제거">정답이 새는 변수 제거</a><a href="#온톨로지-설계">온톨로지 설계</a><a href="#결과">결과</a><a href="#예측-이유를-문장으로">예측 이유를 문장으로</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<script src="../assets/site.js"></script></body></html>

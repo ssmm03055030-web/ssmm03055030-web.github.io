@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KTX 특송의 양 끝 구간을 시민이 잇는 배송 기획 | 물류 AI 연구 기록</title><meta name="description" content="역까지 직접 가야 하는 KTX 특송의 불편을 출퇴근길 시민의 릴레이 배송으로 푸는 서비스 기획">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>KTX 특송의 양 끝 구간을 시민이 잇는 배송 기획</h1><p class="lead">역까지 직접 가야 하는 KTX 특송의 불편을 출퇴근길 시민의 릴레이 배송으로 푸는 서비스 기획</p>
+<dl class="meta"><dt>기간</dt><dd>2026.07 ~ 2026.08</dd><dt>구분</dt><dd>대학원, 공모전</dd><dt>활동</dt><dd>MOVE-AI CHALLENGE 2026, 한국철도공사 「편리한 철도 물류 플랫폼」 과제</dd><dt>제목</dt><dd>Ko-Nect</dd><dt>팀</dt><dd>MOVE-mentum 5인 (기획 3인, 개발 2인)</dd><dt>담당</dt><dd>기획, 요금 조사, 보고서와 그래프</dd><dt>사용 기술</dt><dd>Python, matplotlib, Codex</dd></dl><div class="body"><h2 id="문제">문제</h2>
+<p>서울에서 부산까지 퀵서비스는 24만 원, KTX 특송은 1만 원 안팎이다. 훨씬 싸지만 보내는 사람과 받는 사람이 모두 역까지 가야 한다.</p>
+<figure><a href="../assets/ko-nect/01-first-last-mile-gap.jpg" title="크게 보기"><img src="../assets/ko-nect/01-first-last-mile-gap.jpg" alt="출발지, 출발역, KTX 간선, 도착역, 수령지를 이은 그림에서 양 끝 구간을 접근성 문제로 표시하고 세 가지 현안을 정리한 슬라이드" loading="lazy"></a><figcaption><b>그림 1</b>KTX 특송 경로의 세 구간. 약점은 집과 역 사이 구간이다. 공모전 팀 기획안이다</figcaption></figure>
+
+<p>2015년에서 2019년 사이 물동량은 60% 늘었지만 기업 건당 단가는 절반 가까이 떨어졌고 개인 물량은 줄었다.</p>
+<figure><a href="../assets/ko-nect/03-volume-and-unit-price.jpg" title="크게 보기"><img src="../assets/ko-nect/03-volume-and-unit-price.jpg" alt="연도별 물동량 막대가 377,116건에서 603,338건으로 늘고 기업 건당 단가 선이 6,698원에서 3,549원으로 내려가는 그래프" loading="lazy"></a><figcaption><b>그림 2</b>2015~2019년 KTX 특송 물동량과 기업 건당 단가. 단가는 국정감사 자료로 팀이 계산했고 2015년과 2019년 값만 있다</figcaption></figure>
+
+<h2 id="제안">제안</h2>
+<p>경로를 세 구간으로 나누고 양 끝은 러너와 출퇴근길 시민이 맡는다. 제안 운임은 세 변의 합이 100cm인 상자 기준으로 최대 14,000원이다.</p>
+<ul>
+<li>접수 문장을 읽는 일만 LLM이 맡고, 가능 여부 판정과 배정은 규칙과 알고리즘으로 처리</li>
+<li>구간별 배정은 헝가리안 알고리즘으로 한꺼번에 계산</li>
+<li>구간 소요시간과 열차 지연을 1만 번 시뮬레이션해 제시간에 도착할 확률 계산</li>
+</ul>
+<figure><a href="../assets/ko-nect/02-architecture.jpg" title="크게 보기"><img src="../assets/ko-nect/02-architecture.jpg" alt="React 화면 세 개, FastAPI 서버의 접수 파싱, 규정 판정, 매칭, 확률 계산 모듈, 네 가지 외부 데이터 연동을 층으로 나눈 구조도" loading="lazy"></a><figcaption><b>그림 3</b>전체 구조. 앱 구현은 개발 담당 팀원이 맡았다</figcaption></figure>
+
+<h2 id="요금-조사">요금 조사</h2>
+<p>서울역에서 KTX역 17곳까지 퀵서비스 요금과 소요시간을 조회해 표로 정리했다. 처음에는 서울~부산 요금을 60만 원 이상으로 추정했는데 실제로는 24만 원이었다. 추정값을 버리고 조회한 값으로 비교 그래프를 그렸다.</p>
+<h2 id="결과">결과</h2>
+<p>2026년 8월 해커톤에서 웹 시제품과 시연 영상을 만들었다. 시제품에는 보내는 사람용, 나르는 사람용, 운영자용 화면이 있다. 적재공간과 열차 지연 정보 일부는 모의 데이터로 채웠다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2024.11</span><div><a class="t" href="../projects/bike-return.html">공유 자전거로 반품을 회수할 수 있을까</a><p>자전거 이용자가 지나는 길에 반품을 실어 지하철역 보관함에 맡기는 방식을 시뮬레이션한 연구</p></div></div></li><li><div class="r"><span class="d">2023.11</span><div><a class="t" href="../projects/metro-parcel.html">지하철 2호선으로 택배 나르기</a><p>여객열차 사이로 화물열차를 보내고, 역 근처 지하 도킹스테이션에서 로봇과 트럭으로 옮기는 택배 운송 제안</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="delivery-delay.html"><span>이전 기록</span><b>공급망 배송 지연 예측과 설명</b></a></div><div class="n"><a href="llm-wiki.html"><span>다음 기록</span><b>논문 98편을 LLM 위키로 정리하기</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#제안">제안</a><a href="#요금-조사">요금 조사</a><a href="#결과">결과</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<script src="../assets/site.js"></script></body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지하철 2호선으로 택배 나르기 | 물류 AI 연구 기록</title><meta name="description" content="여객열차 사이로 화물열차를 보내고, 역 근처 지하 도킹스테이션에서 로봇과 트럭으로 옮기는 택배 운송 제안">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>지하철 2호선으로 택배 나르기</h1><p class="lead">여객열차 사이로 화물열차를 보내고, 역 근처 지하 도킹스테이션에서 로봇과 트럭으로 옮기는 택배 운송 제안</p>
+<dl class="meta"><dt>기간</dt><dd>2023년 2학기</dd><dt>구분</dt><dd>학부, 학술제</dd><dt>활동</dt><dd>2023학년도 물류 4.0 학술제</dd><dt>제목</dt><dd>택배 데이터를 이용한 서울권 도시철도 운송 시스템 제안</dd><dt>팀</dt><dd>아태물류학부 학회 E-LOG</dd><dt>담당</dt><dd>시뮬레이션 실행, 수치 해석</dd><dt>수상</dt><dd>최우수 (아태물류학부장상)</dd><dt>사용 기술</dt><dd>Python, 유전 알고리즘, 다익스트라, networkx, 햄스터 로봇</dd></dl><div class="body"><h2 id="문제">문제</h2>
+<p>택배가 늘수록 도로가 더 막힌다. 서울을 한 바퀴 도는 지하철 2호선의 여객열차 사이에 화물열차를 넣어 도로 운송을 줄이는 방안을 설계했다.</p>
+<h2 id="운송-방식">운송 방식</h2>
+<figure><ol class="flow"><li><b>차량기지</b><span>택배 분류</span></li><li><b>화물열차</b><span>역 순서로 적재</span></li><li><b>2호선</b><span>여객열차 사이 운행</span></li><li><b>도킹스테이션</b><span>로봇이 하역</span></li><li><b>트럭</b><span>마지막 배송</span></li></ol><figcaption><b>그림 1</b>택배가 지나는 길</figcaption></figure>
+
+<p>신정차량사업소에서 택배를 분류해 화물열차에 싣고, 여섯 개 역 근처의 지하 도킹스테이션으로 보낸다. 여기서 로봇이 짐을 내려 트럭에 옮긴다. 역은 반경 2km 안의 생산가능인구를 기준으로 골랐다.</p>
+<figure><a href="../assets/metro-parcel/01-docking-station-coverage.jpg" title="크게 보기"><img src="../assets/metro-parcel/01-docking-station-coverage.jpg" alt="서울 지도에 생산가능인구가 주황색 격자로 표시되고 초록 선으로 나눈 구역마다 도킹스테이션 역과 신정차량기지가 표시되어 있다" loading="lazy"></a><figcaption><b>그림 2</b>도킹스테이션으로 고른 여섯 역. 이대, 상왕십리, 건대입구, 신림, 강남, 잠실</figcaption></figure>
+
+<h2 id="시뮬레이션">시뮬레이션</h2>
+<p>하루치 가상 택배를 만들어 입고부터 트럭 출발까지 Python으로 시뮬레이션했다.</p>
+<ol>
+<li>택배를 입고 시각과 도킹스테이션 순으로 정렬한다.</li>
+<li>도킹스테이션마다 트럭의 방문 순서를 유전 알고리즘으로 정한다.</li>
+<li>쌓인 택배가 적재 한도를 넘기 전에 열차를 출발시켜, 하루에 몇 대를 몇 시에 보낼지 정한다.</li>
+<li>트럭에서 나중에 내릴 짐이 안쪽에 실리도록 열차 안의 적재 위치를 정한다.</li>
+</ol>
+<figure><a href="../assets/metro-parcel/03-ga-tsp-routes.jpg" title="크게 보기"><img src="../assets/metro-parcel/03-ga-tsp-routes.jpg" alt="왼쪽에 잠실과 신림 도킹스테이션에서 출발하는 트럭 경로 그래프 네 개가 있고, 오른쪽에 유전 알고리즘과 TSP 설명, 설정값이 적혀 있다" loading="lazy"></a><figcaption><b>그림 3</b>도킹스테이션에서 출발하는 트럭의 방문 순서를 유전 알고리즘으로 구한 결과</figcaption></figure>
+
+<p>로봇의 이동 경로는 다익스트라 알고리즘으로 찾았다. 로봇이 바라보는 방향도 고려해 거리와 이동 시간을 함께 줄였다.</p>
+<h2 id="모형-시연">모형 시연</h2>
+<p>열차와 도킹스테이션을 모형으로 만들고, 계산한 경로대로 소형 로봇을 움직여 짐을 열차에서 트럭까지 옮기는 과정을 보여 줬다.</p>
+<figure><a href="../assets/metro-parcel/02-metro-docking-model.jpg" title="크게 보기"><img src="../assets/metro-parcel/02-metro-docking-model.jpg" alt="왼쪽 사진은 칸막이 랙을 실은 지하철 모형이고, 오른쪽 사진은 지하철 모형이 도킹스테이션 모형 옆에 붙어 있는 모습이다" loading="lazy"></a><figcaption><b>그림 4</b>팀이 만든 지하철과 도킹스테이션 모형</figcaption></figure>
+
+<p>아태물류학부 학술제에서 최우수를 받았다. 도킹스테이션을 지을 땅과 화물열차를 넣을 운행 간격은 더 따져 봐야 한다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2024.11</span><div><a class="t" href="../projects/bike-return.html">공유 자전거로 반품을 회수할 수 있을까</a><p>자전거 이용자가 지나는 길에 반품을 실어 지하철역 보관함에 맡기는 방식을 시뮬레이션한 연구</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="demand-forecast.html"><span>이전 기록</span><b>채널별 판매 실적으로 수요예측하기</b></a></div><div class="n"><a href="megacity.html"><span>다음 기록</span><b>대중교통을 먼저 보내는 길찾기</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#운송-방식">운송 방식</a><a href="#시뮬레이션">시뮬레이션</a><a href="#모형-시연">모형 시연</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<script src="../assets/site.js"></script></body></html>
