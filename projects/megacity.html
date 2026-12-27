@@ -1,19 +1,29 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>대중교통을 먼저 보내는 길찾기 | 물류 AI 연구 기록</title><meta name="description" content="물류센터 로봇 연구에서 힌트를 얻어, 길찾기 비용을 전체 탑승자 기준으로 계산하자는 제안">
+<title>대중교통을 먼저 보내는 길찾기 | 물류 AI 연구 기록</title><meta name="description" content="물류센터 로봇 연구에서 비용 계산법을 가져와, 사람이 많이 탄 차를 먼저 보내는 길찾기를 제안한 공모전 발표">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
 <body><a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
-<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>대중교통을 먼저 보내는 길찾기</h1><p class="lead">물류센터 로봇 연구에서 힌트를 얻어, 길찾기 비용을 전체 탑승자 기준으로 계산하자는 제안</p>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>대중교통을 먼저 보내는 길찾기</h1><p class="lead">물류센터 로봇 연구에서 비용 계산법을 가져와, 사람이 많이 탄 차를 먼저 보내는 길찾기를 제안한 공모전 발표</p>
 <dl class="meta"><dt>기간</dt><dd>2024.03</dd><dt>구분</dt><dd>학부, 공모전</dd><dt>활동</dt><dd>제15회 대한교통학회 장학생선발대회</dd><dt>제목</dt><dd>메가시티의 난제, 물류렌즈로 본 광역교통</dd><dt>팀</dt><dd>개인</dd><dt>담당</dt><dd>문제 정의, 문헌 검토, 제안서와 발표</dd><dt>수상</dt><dd>입상 (대한교통학회 회장상, 2024.03.28)</dd></dl><div class="body"><h2 id="문제">문제</h2>
-<p>내비게이션은 운전자 한 사람의 이동시간을 줄인다. 40명이 탄 버스와 혼자 탄 승용차를 같은 한 대로 계산한다. 도시 전체로 보면 버스를 먼저 보내는 편이 나을 수 있다.</p>
-<h2 id="제안">제안</h2>
-<p>아마존 로보틱스 연구진은 로봇 분류센터에서 분류 위치를 정할 때 배송지 하나보다 전체의 가치를 높이는 방법을 제안했다(Shen 외, 2023). 이 생각을 도로로 옮겨 제안했다.</p>
+<p>김포 골드라인처럼 도시를 잇는 노선은 혼잡이 심하다. 풀 방법으로는 열차를 늘리거나 새 노선을 짓는 길이 있고, 이미 있는 길을 더 잘 쓰는 길도 있다. 이 발표에서는 도시 안의 길찾기를 다뤘다.</p>
+<p>내비게이션은 대부분 운전자 한 사람의 이동시간을 줄인다. 사람이 가득 탄 버스와 혼자 탄 승용차를 같은 한 대로 계산한다. 도시 전체로 보면 버스를 먼저 보내는 편이 나을 수 있다.</p>
+<h2 id="회전-비용-자리에-탑승자-수-넣기">회전 비용 자리에 탑승자 수 넣기</h2>
+<p>물류센터의 무인운반차는 거리만 보고 길을 고르면 안 된다. 좁은 곳에서는 몇 번 도는지도 중요하다. 회전에 드는 비용을 거리와 함께 계산하는 방법이 이미 있었다(Winter, 2002).</p>
+<p>거리 말고 회전도 비용으로 넣을 수 있다면 탑승자 수도 넣을 수 있다고 보았다. 그래서 길찾기 비용에 그 차에 몇 명이 탔는지를 더하자고 했다.</p>
+<h2 id="로봇-분류센터의-계산을-도로로-옮기기">로봇 분류센터의 계산을 도로로 옮기기</h2>
+<p>아마존 로보틱스 연구진은 로봇 분류센터에서 분류 위치를 정할 때 배송지 하나보다 전체의 가치를 높이는 방법을 제안했다(Shen 외, 2023). 이 생각을 도로로 옮겼다. 차마다 따로 계산하던 비용을 전체 탑승자의 비용으로 합치는 것이다.</p>
 <figure><a href="../assets/megacity/01-cost-redefinition.jpg" title="크게 보기"><img src="../assets/megacity/01-cost-redefinition.jpg" alt="비용 재정의라는 원 아래에 탑승자 수를 추가로 반영하는 상자와 전체 탑승자 비용의 총합을 쓰는 상자가 더하기 기호로 이어져 있다" loading="lazy"></a><figcaption><b>그림 1</b>비용에 탑승자 수를 넣고, 차량별 비용 대신 전체 탑승자 비용의 합을 쓴다</figcaption></figure>
 
-<p>도로는 물류센터보다 넓고 목적지가 계속 늘어난다. 그래서 계산할 범위와 시간을 따로 정하자고 했다. 범위는 통행이 많은 구간이나 대중교통 노선을 예로 들었다.</p>
+<h2 id="끝없이-넓은-도로에-범위-정하기">끝없이 넓은 도로에 범위 정하기</h2>
+<p>물류센터의 방법을 그대로 가져올 수는 없었다. 물류센터는 크기가 정해져 있어 계산할 공간과 시간을 나누기 쉽다. 도로는 넓고 목적지가 계속 늘어난다.</p>
+<p>그래서 비용을 잴 범위와 시간을 따로 정하자고 했다. 범위는 통행이 많은 구간이나 대중교통 노선을 예로 들었다. 시간은 대중교통의 소요 시간을 기준으로 삼을 수 있다고 보았다.</p>
 <figure><a href="../assets/megacity/02-space-redefinition.jpg" title="크게 보기"><img src="../assets/megacity/02-space-redefinition.jpg" alt="아마존 물류센터의 조건, 도로의 현재 실정, 해결 방안을 차례로 적은 글상자 세 개가 위에서 아래로 놓여 있다" loading="lazy"></a><figcaption><b>그림 2</b>도로에 맞춰 계산 범위를 다시 정하는 방법</figcaption></figure>
 
-<p>문헌을 검토해 만든 개념 제안이다. 대한교통학회 장학생선발대회에서 입상했다.</p></div>
-<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2023.11</span><div><a class="t" href="../projects/metro-parcel.html">지하철 2호선으로 택배 나르기</a><p>여객열차 사이로 화물열차를 보내고, 역 근처 지하 도킹스테이션에서 로봇과 트럭으로 옮기는 택배 운송 제안</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="metro-parcel.html"><span>이전 기록</span><b>지하철 2호선으로 택배 나르기</b></a></div><div class="n"><a href="safetify.html"><span>다음 기록</span><b>일반 화물도 싣는 코일 전용 트레일러 설계안</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#제안">제안</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<h2 id="승용차가-손해-보는-문제">승용차가 손해 보는 문제</h2>
+<p>이 방식은 승용차 이용자에게 벌점을 주는 셈이다. 발표에서도 이 점을 한계로 적었다.</p>
+<p>보완할 방법으로 이동하는 시간을 즐겁게 만드는 제안을 붙였다. 자율주행과 사물인터넷으로 이동 시간을 다르게 쓰게 하거나, 열차 칸의 구성을 바꾸는 내용이다.</p>
+<h2 id="제안에서-멈춘-것">제안에서 멈춘 것</h2>
+<p>문헌을 검토해 만든 개념 제안이며, 구현이나 실험은 하지 않았다. 탑승자 수를 넣으면 경로가 실제로 어떻게 바뀌는지는 아직 모른다. 승용차 이용자가 받아들일지도 따져 봐야 한다. 이 제안은 대한교통학회 장학생선발대회에서 입상했다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2023.11</span><div><a class="t" href="../projects/metro-parcel.html">지하철 2호선으로 택배 나르기</a><p>여객열차 사이로 택배를 나르는 방식을 설계하고, 배차와 적재 순서와 로봇 경로를 시뮬레이션과 모형으로 시험해 본 기록</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="metro-parcel.html"><span>이전 기록</span><b>지하철 2호선으로 택배 나르기</b></a></div><div class="n"><a href="safetify.html"><span>다음 기록</span><b>일반 화물도 싣는 코일 전용 트레일러 설계안</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#회전-비용-자리에-탑승자-수-넣기">회전 비용 자리에 탑승자 수 넣기</a><a href="#로봇-분류센터의-계산을-도로로-옮기기">로봇 분류센터의 계산을 도로로 옮기기</a><a href="#끝없이-넓은-도로에-범위-정하기">끝없이 넓은 도로에 범위 정하기</a><a href="#승용차가-손해-보는-문제">승용차가 손해 보는 문제</a><a href="#제안에서-멈춘-것">제안에서 멈춘 것</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
 <script src="../assets/site.js"></script></body></html>

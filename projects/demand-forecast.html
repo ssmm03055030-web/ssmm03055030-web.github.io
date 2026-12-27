@@ -1,25 +1,28 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>채널별 판매 실적으로 수요예측하기 | 물류 AI 연구 기록</title><meta name="description" content="판매 실적을 정리하고 이상치와 프로모션을 조정해 전체 예측 오차를 절반으로 줄인 수업 프로젝트">
+<title>채널별 판매 실적으로 수요예측하기 | 물류 AI 연구 기록</title><meta name="description" content="판매 실적을 정리하고 이상치와 프로모션을 나눠 조정해 전체 예측 오차를 절반 아래로 줄인 수업 프로젝트">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
 <body><a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
-<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>채널별 판매 실적으로 수요예측하기</h1><p class="lead">판매 실적을 정리하고 이상치와 프로모션을 조정해 전체 예측 오차를 절반으로 줄인 수업 프로젝트</p>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>채널별 판매 실적으로 수요예측하기</h1><p class="lead">판매 실적을 정리하고 이상치와 프로모션을 나눠 조정해 전체 예측 오차를 절반 아래로 줄인 수업 프로젝트</p>
 <dl class="meta"><dt>기간</dt><dd>2023년 1학기</dd><dt>구분</dt><dd>학부, 수업 프로젝트</dd><dt>활동</dt><dd>인하대학교 「(ENG)수요예측」 수업</dd><dt>팀</dt><dd>4인 (팀장)</dd><dt>담당</dt><dd>팀장, 데이터 정리와 등급 분류</dd><dt>사용 기술</dt><dd>Excel, Winters 모델</dd></dl><div class="body"><h2 id="문제">문제</h2>
-<p>채널과 제품군별 월 판매 실적으로 수요를 예측했다. 같은 제품이 두 번 들어 있거나 분류가 다른 행이 있었고, 반년 동안 팔리지 않은 제품도 섞여 있었다.</p>
-<h2 id="방법">방법</h2>
-<ol>
-<li>중복과 단종 제품을 정리해 1,168개 항목을 611개로 축소</li>
-<li>수요가 꾸준하고 비중이 큰 제품부터 A, B, C급으로 분류</li>
-<li>추세와 계절성을 함께 보는 Winters 모델로 예측</li>
-<li>여러 제품을 묶어 먼저 예측한 뒤 제품별로 배분</li>
-<li>이상치와 프로모션이 있던 달은 따로 조정</li>
-</ol>
+<p>채널과 제품군별 월 판매 실적으로 수요를 예측하는 수업 과제였다. 같은 제품이 두 번 들어 있거나 분류가 다른 행이 있었고, 반년 동안 팔리지 않은 제품도 섞여 있었다. 네 명이 함께 분석했다.</p>
+<h2 id="예측하기-전에-데이터-줄이기">예측하기 전에 데이터 줄이기</h2>
+<p>예측에 앞서 데이터부터 직접 정리했다. 중복된 제품을 정리하고, 같은 제품인데 분류가 다른 행을 맞췄다. 최근 반년 동안 실적이 없는 제품은 단종으로 보고 뺐다. 천백여 개였던 항목이 육백여 개로 줄었다.</p>
+<p>남은 제품은 A, B, C급으로 나눴다. A급을 고를 때는 매출이나 수요의 비중에 더해 수요가 꾸준한지도 기준에 넣었다.</p>
 <figure><a href="../assets/demand-forecast/02-abc-rule.jpg" title="크게 보기"><img src="../assets/demand-forecast/02-abc-rule.jpg" alt="28개월 중 12개월 수요, 최근 6개월 중 수요 0인 달 2달 이하, 매출 또는 수요 0.2% 기준과 매출 누적 72.3%, 90%, 100% 등급을 정리한 도식" loading="lazy"></a><figcaption><b>그림 1</b>A급 제품을 고른 기준과 등급별 매출 누적 기준</figcaption></figure>
 
-<h2 id="결과">결과</h2>
+<h2 id="위에서-예측해-아래로-나누기">위에서 예측해 아래로 나누기</h2>
+<p>제품이 많아 하나씩 예측하기는 어려웠다. 팀은 상위 단계에서 실적을 모아 먼저 예측하고, 그 값을 제품별로 나누는 방식을 골랐다. 모델은 추세와 계절성을 함께 보는 Winters를 썼다.</p>
+<h2 id="튀는-값과-프로모션-나눠-다루기">튀는 값과 프로모션 나눠 다루기</h2>
+<p>실적에는 평소보다 크게 튄 달이 있었다. 예측 프로그램으로 평소 범위를 벗어난 값을 찾은 뒤, 차이가 큰 품목 아홉 개만 골라 조정했다.</p>
+<p>판매 프로모션이 있던 달은 이상치와 구분했다. 해당 제품군과 채널을 찾아 행사로 따로 설정하고 예측했다.</p>
+<h2 id="조정-전후를-채널별로-비교">조정 전후를 채널별로 비교</h2>
 <figure><div class="chart" style="--lab:5.4rem;--val:8.4rem"><p class="ct">조정 전후의 예측 오차(MAPE)</p><p class="cs">8번 채널은 값이 커서 뺐다.</p><div class="legend"><span><i class="o"></i>조정 전</span><span><i></i>조정 후</span></div><div class="row"><span>전체</span><div class="track" data-tip="조정 전 21, 조정 후 10"><div class="grid"><i style="left:0.00%"></i><i style="left:33.33%"></i><i style="left:66.67%"></i><i style="left:100.00%"></i></div><div class="link" style="left:16.27%;width:18.07%"></div><div class="dot o" style="left:34.33%"></div><div class="dot" style="left:16.27%"></div></div><span class="v">21 → 10</span></div><div class="row"><span>1번 채널</span><div class="track" data-tip="조정 전 33, 조정 후 18"><div class="grid"><i style="left:0.00%"></i><i style="left:33.33%"></i><i style="left:66.67%"></i><i style="left:100.00%"></i></div><div class="link" style="left:29.22%;width:25.95%"></div><div class="dot o" style="left:55.17%"></div><div class="dot" style="left:29.22%"></div></div><span class="v">33 → 18</span></div><div class="row"><span>2번 채널</span><div class="track" data-tip="조정 전 24, 조정 후 12"><div class="grid"><i style="left:0.00%"></i><i style="left:33.33%"></i><i style="left:66.67%"></i><i style="left:100.00%"></i></div><div class="link" style="left:20.82%;width:18.83%"></div><div class="dot o" style="left:39.65%"></div><div class="dot" style="left:20.82%"></div></div><span class="v">24 → 12</span></div><div class="row"><span>12번 채널</span><div class="track" data-tip="조정 전 51, 조정 후 22"><div class="grid"><i style="left:0.00%"></i><i style="left:33.33%"></i><i style="left:66.67%"></i><i style="left:100.00%"></i></div><div class="link" style="left:36.80%;width:48.65%"></div><div class="dot o" style="left:85.45%"></div><div class="dot" style="left:36.80%"></div></div><span class="v">51 → 22</span></div><div class="row"><span>19번 채널</span><div class="track" data-tip="조정 전 38, 조정 후 38"><div class="grid"><i style="left:0.00%"></i><i style="left:33.33%"></i><i style="left:66.67%"></i><i style="left:100.00%"></i></div><div class="link" style="left:63.80%;width:0.35%"></div><div class="dot o" style="left:64.15%"></div><div class="dot" style="left:63.80%"></div></div><span class="v">38 → 38</span></div><div class="row" aria-hidden="true" style="min-height:0"><span></span><div class="axis"><span style="left:0.00%">0%</span><span style="left:33.33%">20%</span><span style="left:66.67%">40%</span><span style="left:100.00%">60%</span></div><span></span></div></div><figcaption><b>그림 2</b>전체와 채널별 MAPE. 19번 채널은 거의 그대로였다</figcaption></figure>
 
-<p>전체 예측 오차(MAPE)가 약 21%에서 10%로 줄었다. 품목이 12개뿐인 8번 채널은 오히려 나빠졌다. 품목이 적은 채널에는 다른 방법이 필요해 보인다.</p></div>
-<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2026.05</span><div><a class="t" href="../projects/delivery-delay.html">공급망 배송 지연 예측과 설명</a><p>배송이 끝나야 아는 값을 빼고 지연을 예측한 뒤, 그 이유를 업무 용어로 설명한 연구</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div></div><div class="n"><a href="metro-parcel.html"><span>다음 기록</span><b>지하철 2호선으로 택배 나르기</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#방법">방법</a><a href="#결과">결과</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<p>전체 예측 오차는 조정하기 전의 절반 아래로 줄었다. 채널별로 보면 결과가 달랐다. 세 곳은 크게 줄었고 한 곳은 거의 그대로였다.</p>
+<p>품목이 12개뿐인 8번 채널은 비율로 잰 오차가 오히려 커졌다. 수량으로 잰 오차는 이 채널도 줄었다. 판매량이 적은 채널이라 수량 차이가 작아도 비율로는 크게 나온다.</p>
+<h2 id="남은-확인">남은 확인</h2>
+<p>전체 오차가 줄어도 채널마다 결과가 달라 따로 봐야 했다. 품목이 적은 채널에는 다른 방법이 필요해 보인다. 여러 조정을 함께 넣은 결과만 비교해서, 어떤 조정이 오차를 가장 많이 줄였는지는 나눠 보지 않았다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2026.05</span><div><a class="t" href="../projects/delivery-delay.html">공급망 배송 지연 예측과 설명</a><p>배송이 끝나야 아는 값을 빼고 지연을 다시 예측하면서, 온톨로지를 모델과 설명에 쓰는 방법을 하나씩 바꿔 본 연구</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div></div><div class="n"><a href="metro-parcel.html"><span>다음 기록</span><b>지하철 2호선으로 택배 나르기</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#예측하기-전에-데이터-줄이기">예측하기 전에 데이터 줄이기</a><a href="#위에서-예측해-아래로-나누기">위에서 예측해 아래로 나누기</a><a href="#튀는-값과-프로모션-나눠-다루기">튀는 값과 프로모션 나눠 다루기</a><a href="#조정-전후를-채널별로-비교">조정 전후를 채널별로 비교</a><a href="#남은-확인">남은 확인</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
 <script src="../assets/site.js"></script></body></html>

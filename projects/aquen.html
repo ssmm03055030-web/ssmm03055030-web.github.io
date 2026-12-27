@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>코일을 싣는 조립식 플라스틱 파렛트 | 물류 AI 연구 기록</title><meta name="description" content="쉽게 부서져 버려지는 코일용 목재 파렛트를 부품만 갈아 끼우는 플라스틱 파렛트로 바꾸는 제안">
+<title>코일을 싣는 조립식 플라스틱 파렛트 | 물류 AI 연구 기록</title><meta name="description" content="목재 파렛트가 쉽게 버려지는 문제를 업체에 묻고 선행 특허를 찾아본 뒤, 부품만 갈아 끼우는 플라스틱 파렛트를 제안한 과정">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
 <body><a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
-<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>코일을 싣는 조립식 플라스틱 파렛트</h1><p class="lead">쉽게 부서져 버려지는 코일용 목재 파렛트를 부품만 갈아 끼우는 플라스틱 파렛트로 바꾸는 제안</p>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>코일을 싣는 조립식 플라스틱 파렛트</h1><p class="lead">목재 파렛트가 쉽게 버려지는 문제를 업체에 묻고 선행 특허를 찾아본 뒤, 부품만 갈아 끼우는 플라스틱 파렛트를 제안한 과정</p>
 <dl class="meta"><dt>기간</dt><dd>2025.01 ~ 2025.11</dd><dt>구분</dt><dd>학부, 공모전, 창업 프로그램</dd><dt>활동</dt><dd>제12회 유닛로드시스템 창의성 공모전, 2025 학생 창업유망팀 300+</dd><dt>제목</dt><dd>AQUEN: 건축자재물로 재이용 가능한 친환경 조립식 가변형 파렛트</dd><dt>팀</dt><dd>AQUEN (유닛로드 공모전 2인, 창업유망팀 300+ 3인)</dd><dt>담당</dt><dd>물류 흐름 분석, 표준과 특허 조사, 시스템 기획</dd><dt>수상</dt><dd>우수상 (대한상공회의소 회장상, 2025.11.11), 학생 창업유망팀 300+ 성장트랙 선정 (2025.10.17)</dd><dt>사용 기술</dt><dd>설문조사, 특허 조사, 단가 비교</dd></dl><div class="body"><h2 id="문제">문제</h2>
-<p>코일을 나르는 목재 파렛트는 약해서 몇 번 쓰지 못하고 버려지기도 한다. 코일마다 지름이 다르고 표준 규격도 없다. 업체 10곳에 물어보니 5곳은 직접 만들어 쓰고 있었다. 다 쓴 파렛트를 처분하기가 가장 불편하다고 했다.</p>
+<p>코일을 나르는 목재 파렛트는 약해서 몇 번 쓰지 못하고 버려지기도 한다. 2024년에 설계한 <a href="../projects/safetify.html">Safetify</a>는 코일 전용 트레일러가 있어야 쓸 수 있는 부품이었는데, 전용 트레일러의 보급이 더뎠다. 이듬해에는 더 쉽게 쓸 수 있는 파렛트로 대상을 옮겼다.</p>
+<h2 id="코일-업체에-물어보기">코일 업체에 물어보기</h2>
+<p>팀은 코일과 판재를 다루는 업체 10곳에 설문을 돌렸다. 가장 많이 꼽힌 불편은 다 쓴 파렛트의 처분이었다.</p>
 <figure><div class="chart" style="--lab:11rem;--val:2.6rem"><p class="ct">목재 파렛트를 쓰며 불편한 점</p><p class="cs">업체 10곳, 여러 개 선택. 2025년 1월 설문이다.</p><div class="row"><span>다 쓴 파렛트 처분</span><div class="track" data-tip="다 쓴 파렛트 처분: 7곳"><div class="grid"><i style="left:0.00%"></i><i style="left:50.00%"></i><i style="left:100.00%"></i></div><div class="bar" style="width:70.00%"></div></div><span class="v">7곳</span></div><div class="row"><span>삼각목과 지지대 파손</span><div class="track" data-tip="삼각목과 지지대 파손: 5곳"><div class="grid"><i style="left:0.00%"></i><i style="left:50.00%"></i><i style="left:100.00%"></i></div><div class="bar" style="width:50.00%"></div></div><span class="v">5곳</span></div><div class="row"><span>못을 박을 때 목재 갈라짐</span><div class="track" data-tip="못을 박을 때 목재 갈라짐: 5곳"><div class="grid"><i style="left:0.00%"></i><i style="left:50.00%"></i><i style="left:100.00%"></i></div><div class="bar" style="width:50.00%"></div></div><span class="v">5곳</span></div><div class="row" aria-hidden="true" style="min-height:0"><span></span><div class="axis"><span style="left:0.00%">0곳</span><span style="left:50.00%">5곳</span><span style="left:100.00%">10곳</span></div><span></span></div></div><figcaption><b>그림 1</b>설문에서 많이 나온 불편 세 가지</figcaption></figure>
 
-<h2 id="제안">제안</h2>
-<p>받침대, 삼각대, 고정대, 클립을 조립해 쓰는 파렛트를 구상했다.</p>
-<ul>
-<li>레일형 블록으로 너비를 조정해 지름이 다른 코일을 적재</li>
-<li>파손된 부품만 교체</li>
-<li>같은 받침대로 평파렛트도 조립</li>
-<li>소재는 폐비닐과 폐어망 같은 폐플라스틱</li>
-</ul>
-<p>코일 운송의 물류 흐름과 국내외 표준을 조사하고 선행 특허 네 건을 비교했다. 조립식이면서 크기도 바꿀 수 있는 구조를 차별점으로 잡았다.</p>
-<h2 id="결과">결과</h2>
-<p>예상 가격은 7만 원으로 목재(1만 5천 원)보다 비싸지만, 목재를 한 번만 쓴다고 보면 다섯 번부터 더 싸다고 계산했다. 시제품 없이 추정한 값이다. 설문에 답한 10곳 가운데 6곳이 단점을 보완한 플라스틱 파렛트가 나오면 쓰겠다고 했다.</p>
-<p>유닛로드시스템 창의성 공모전에서 우수상을 받았고 학생 창업유망팀 300+ 성장트랙에 선정됐다. 2024년에 설계한 코일 트레일러 <a href="../projects/safetify.html">Safetify</a>에서 이어진 작업이다.</p></div>
-<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2024.11</span><div><a class="t" href="../projects/safetify.html">일반 화물도 싣는 코일 전용 트레일러 설계안</a><p>코일은 바닥 홈에 고정하고, 일반 화물은 홈을 메워 싣는 트레일러와 부품 회수 거점 제안</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="bike-return.html"><span>이전 기록</span><b>공유 자전거로 반품을 회수할 수 있을까</b></a></div><div class="n"><a href="aiot-bus.html"><span>다음 기록</span><b>시각장애인의 버스 승하차를 돕는 AIoT 시스템</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#제안">제안</a><a href="#결과">결과</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<p>절반은 파렛트를 직접 만들어 쓰고 있었다. 코일 지름에 맞춰 조절할 수 있으면 좋겠다는 의견도 나왔다.</p>
+<h2 id="규격과-선행-특허-찾기">규격과 선행 특허 찾기</h2>
+<p>코일 파렛트에도 표준이 있는지 직접 찾아봤지만 일반 파렛트의 것만 나왔다. 코일을 나르고 보관하는 장치의 선행 특허도 네 건 비교했다. 만들 때부터 코일 크기에 맞춰야 하는 받침대는 있었지만, 조립식이면서 쓰는 사람이 크기를 바꾸는 파렛트는 찾지 못했다. 이 점을 차별점으로 잡았다.</p>
+<h2 id="부품으로-나눈-파렛트">부품으로 나눈 파렛트</h2>
+<p>받침대, 삼각대, 고정대, 클립을 조립하는 구조로 정했다. 레일을 따라 너비를 바꾸면 지름이 다른 코일도 실을 수 있고, 부서지면 그 부품만 바꾸면 된다. 소재는 금속보다 가공하기 쉽고 목재보다 단단하다고 본 폐플라스틱을 골랐다.</p>
+<p>받침대는 평파렛트를 조립할 때도 쓰게 했다. 생산지와 사용지에서 필요한 파렛트가 달라 한쪽에 몰리는 일을 줄이려는 생각이었다. 다 쓴 뒤에는 부품을 이어 임시 그늘막 같은 구조물로 쓰는 방법도 넣었다. 팀은 3D 프린터로 모형을 만들며 세부를 고쳤다.</p>
+<h2 id="목재보다-비싼-가격">목재보다 비싼 가격</h2>
+<p>예상 가격은 7만 원으로 목재 파렛트의 네 배가 넘었다. 목재를 한 번만 쓰고 버린다고 보면 다섯 번부터 더 싸진다고 계산했다.</p>
+<p>하지만 설문에 답한 곳의 절반은 이미 파렛트 하나를 여섯 번 이상 쓰고 있었다. 적당하다고 고른 가격도 모두 예상 가격보다 낮았다. 팀은 처음 사는 부담을 줄이려고 빌려 쓰는 방식을 함께 검토했다.</p>
+<h2 id="추정으로-남은-재사용-횟수">추정으로 남은 재사용 횟수</h2>
+<p>단점을 보완한 플라스틱 파렛트가 나오면 쓰겠다는 업체는 절반을 조금 넘었다. 실제 소재로 시제품을 만들지는 못해 가격과 재사용 횟수는 추정으로 남았다. 몇 번까지 버티는지 시험하는 일이 남았다.</p>
+<p>유닛로드시스템 창의성 공모전에서 우수상을 받았고 학생 창업유망팀 300+ 성장트랙에 선정됐다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2024.11</span><div><a class="t" href="../projects/safetify.html">일반 화물도 싣는 코일 전용 트레일러 설계안</a><p>코일을 내린 뒤 빈 차로 돌아오는 문제를 붙이고 떼는 부품으로 풀고, 그 부품을 모아 둘 거점까지 찾아본 설계안</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="bike-return.html"><span>이전 기록</span><b>공유 자전거로 반품을 회수할 수 있을까</b></a></div><div class="n"><a href="aiot-bus.html"><span>다음 기록</span><b>시각장애인의 버스 승하차를 돕는 AIoT 시스템</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#코일-업체에-물어보기">코일 업체에 물어보기</a><a href="#규격과-선행-특허-찾기">규격과 선행 특허 찾기</a><a href="#부품으로-나눈-파렛트">부품으로 나눈 파렛트</a><a href="#목재보다-비싼-가격">목재보다 비싼 가격</a><a href="#추정으로-남은-재사용-횟수">추정으로 남은 재사용 횟수</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
 <script src="../assets/site.js"></script></body></html>

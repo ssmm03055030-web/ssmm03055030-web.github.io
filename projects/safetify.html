@@ -1,23 +1,29 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>일반 화물도 싣는 코일 전용 트레일러 설계안 | 물류 AI 연구 기록</title><meta name="description" content="코일은 바닥 홈에 고정하고, 일반 화물은 홈을 메워 싣는 트레일러와 부품 회수 거점 제안">
+<title>일반 화물도 싣는 코일 전용 트레일러 설계안 | 물류 AI 연구 기록</title><meta name="description" content="코일을 내린 뒤 빈 차로 돌아오는 문제를 붙이고 떼는 부품으로 풀고, 그 부품을 모아 둘 거점까지 찾아본 설계안">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../assets/style.css"></head>
 <body><a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap"><a class="site" href="../index.html">물류 AI 연구 기록</a><nav class="nav" aria-label="메뉴"><a href="../autoresearch.html">AutoResearch</a><a href="../palantir.html">Palantir</a><a href="../math-llm.html">수학과 LLM</a><a href="../projects.html" aria-current=page>프로젝트</a><a href="../archive.html">전체 글</a></nav></div></header>
-<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>일반 화물도 싣는 코일 전용 트레일러 설계안</h1><p class="lead">코일은 바닥 홈에 고정하고, 일반 화물은 홈을 메워 싣는 트레일러와 부품 회수 거점 제안</p>
+<main id="main"><div class="wrap"><div class="page article"><article><p class="crumb"><a href="../projects.html">프로젝트</a></p><h1>일반 화물도 싣는 코일 전용 트레일러 설계안</h1><p class="lead">코일을 내린 뒤 빈 차로 돌아오는 문제를 붙이고 떼는 부품으로 풀고, 그 부품을 모아 둘 거점까지 찾아본 설계안</p>
 <dl class="meta"><dt>기간</dt><dd>2024.07 ~ 2024.11</dd><dt>구분</dt><dd>학부, 공모전</dd><dt>활동</dt><dd>제11회 유닛로드시스템 창의성 공모전</dd><dt>제목</dt><dd>코일 전용 트레일러를 위한 구조물 개발 및 코일 운송 경로 최적화</dd><dt>팀</dt><dd>Safetify 3인</dd><dt>담당</dt><dd>물동량 배정과 경로 표시 코딩</dd><dt>수상</dt><dd>창의상 (한국파렛트컨테이너협회 회장상, 2024.11.18)</dd><dt>사용 기술</dt><dd>Python, 선형계획법, pandas</dd></dl><div class="body"><h2 id="문제">문제</h2>
-<p>코일을 나르다 고정이 풀리는 사고가 이어졌다. 전용 트레일러는 제작비가 비싸고, 코일을 내린 뒤 빈 차로 돌아와야 해서 잘 쓰이지 않는다.</p>
-<h2 id="제안">제안</h2>
-<p>기존 코일 전용 트레일러에 붙이는 부품을 설계했다.</p>
+<p>코일을 나르다 고정이 풀리는 사고가 이어졌다. 코일 전용 트레일러가 있지만 제작비가 비싸고, 코일을 내린 뒤 빈 차로 돌아와야 해서 잘 쓰이지 않는다.</p>
+<h2 id="새-차-대신-붙이는-부품">새 차 대신 붙이는 부품</h2>
+<p>팀은 새 차를 개발하는 대신 지금 있는 전용 트레일러에 붙일 부품을 설계했다. 비용이 덜 들고 실제로 해 볼 만하다고 봤다. 돌아오는 길에 일반 화물을 실을 수 있으면 전용 트레일러를 쓰는 곳도 늘 것으로 기대했다.</p>
 <figure><a href="../assets/safetify/01-trailer-structure.jpg" title="크게 보기"><img src="../assets/safetify/01-trailer-structure.jpg" alt="트레일러 뒷면 단면 그림에서 회색 코일이 바닥 홈에 놓여 있고, 오른쪽에 기본 설계와 주요 구성 요소 설명이 적혀 있다" loading="lazy"></a><figcaption><b>그림 1</b>바닥의 깊은 홈에 코일을 앉히고 양옆에 접이식 벽을 세우는 구조</figcaption></figure>
 
-<p>일반 화물을 실을 때는 홈에 장치를 끼워 바닥을 평평하게 만든다. 자석으로 고정해 쉽게 떼고 붙인다. 돌아오는 길에도 다른 화물을 실을 수 있다.</p>
+<p>일반 화물을 실을 때는 홈에 장치를 끼워 바닥을 평평하게 만든다. 쉽게 떼고 붙일 수 있도록 자석으로 고정하는 방식을 골랐다.</p>
 <figure><a href="../assets/safetify/02-flattening-device.jpg" title="크게 보기"><img src="../assets/safetify/02-flattening-device.jpg" alt="왼쪽에 사다리꼴 단면의 평탄화 장치와 적재 방법이, 오른쪽에 자석 고정 시스템과 일반 화물 운반 방법이 적혀 있다" loading="lazy"></a><figcaption><b>그림 2</b>홈을 메우는 장치와 자석 고정 방식의 설계안</figcaption></figure>
 
-<h2 id="부품-회수-거점">부품 회수 거점</h2>
-<p>떼어 낸 부품을 보관할 거점이 필요했다. 공급지 3곳에서 수요지 9곳으로 가는 가상 물동량을 선형계획법으로 배정했다. 공개된 배달 최적화 코드로 차량 경로를 그리고, 많이 겹치는 곳을 거점 후보로 잡았다.</p>
+<h2 id="떼어-낸-부품을-둘-거점">떼어 낸 부품을 둘 거점</h2>
+<p>코일을 실을 때는 부품을 떼어 내야 한다. 떼어 낸 부품을 보관하고 필요한 곳으로 다시 보낼 거점이 필요했다. 이 부분의 계산과 코딩은 직접 했다.</p>
+<p>코일 물동량은 임의로 가정했다. 공급지 3곳에서 수요지 9곳으로 가는 물량을 선형계획법으로 배정하고, 공개된 배달 최적화 코드로 차량별 경로를 그렸다. 경로가 많이 겹치는 곳은 여러 차가 들르기 쉽다고 보고 거점 후보로 잡았다.</p>
 <figure><a href="../assets/safetify/03-route-hub-example.jpg" title="크게 보기"><img src="../assets/safetify/03-route-hub-example.jpg" alt="위도와 경도 좌표 위에 인천, 군산, 포항에서 출발하는 경로 세 개가 그려져 있고, 아래에 구조물 보관 거점의 운영 계획이 적혀 있다" loading="lazy"></a><figcaption><b>그림 3</b>가상 경로 세 개가 많이 겹친 수원과 성남을 거점으로 잡은 예시</figcaption></figure>
 
-<p>설계안 단계이며 실물 제작과 강도 시험은 하지 않았다. 유닛로드시스템 창의성 공모전에서 창의상을 받았고, 이듬해 코일용 파렛트 <a href="../projects/aquen.html">AQUEN</a>으로 이어졌다.</p></div>
-<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2025.11</span><div><a class="t" href="../projects/aquen.html">코일을 싣는 조립식 플라스틱 파렛트</a><p>쉽게 부서져 버려지는 코일용 목재 파렛트를 부품만 갈아 끼우는 플라스틱 파렛트로 바꾸는 제안</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="megacity.html"><span>이전 기록</span><b>대중교통을 먼저 보내는 길찾기</b></a></div><div class="n"><a href="bike-return.html"><span>다음 기록</span><b>공유 자전거로 반품을 회수할 수 있을까</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#제안">제안</a><a href="#부품-회수-거점">부품 회수 거점</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
+<p>부품은 주기적으로 거둬 필요한 곳에 다시 보내기로 했다. 물류에서 이미 쓰는 풀링 방식을 가져왔다.</p>
+<h2 id="돌아오는-길에-실을-화물">돌아오는 길에 실을 화물</h2>
+<p>바닥을 평평하게 만들어도 실을 화물이 없으면 빈 차로 돌아간다. 화물은 지방에서 수도권으로 가는 쪽이 많아 반대 방향의 물량을 구하기 어렵다고 봤다. 팀은 택배사가 수도권 허브에서 지방 허브로 보내는 물량을 함께 싣는 방안을 더했다.</p>
+<h2 id="설계안의-한계">설계안의 한계</h2>
+<p>트레일러마다 부품을 따로 맞춰야 하고, 부품은 차량 수보다 많이 필요하다. 실물 제작과 강도 시험은 하지 않았고, 거점도 가상 물동량으로 고른 예시다.</p>
+<p>유닛로드시스템 창의성 공모전에서 창의상을 받았다. 이듬해에는 코일용 파렛트 <a href="../projects/aquen.html">AQUEN</a>으로 이어졌다.</p></div>
+<h2>이어 볼 기록</h2><ul class="rows"><li><div class="r"><span class="d">2025.11</span><div><a class="t" href="../projects/aquen.html">코일을 싣는 조립식 플라스틱 파렛트</a><p>목재 파렛트가 쉽게 버려지는 문제를 업체에 묻고 선행 특허를 찾아본 뒤, 부품만 갈아 끼우는 플라스틱 파렛트를 제안한 과정</p></div></div></li></ul><nav class="next" aria-label="앞뒤 기록"><div><a href="megacity.html"><span>이전 기록</span><b>대중교통을 먼저 보내는 길찾기</b></a></div><div class="n"><a href="bike-return.html"><span>다음 기록</span><b>공유 자전거로 반품을 회수할 수 있을까</b></a></div></nav></article><aside class="side"><nav aria-label="이 글의 차례"><b>차례</b><a href="#문제">문제</a><a href="#새-차-대신-붙이는-부품">새 차 대신 붙이는 부품</a><a href="#떼어-낸-부품을-둘-거점">떼어 낸 부품을 둘 거점</a><a href="#돌아오는-길에-실을-화물">돌아오는 길에 실을 화물</a><a href="#설계안의-한계">설계안의 한계</a></nav></aside></div></div></main><footer class="foot"><div class="wrap"><span>김성민</span><a href="https://github.com/ssmm03055030-web" rel="noopener">GitHub</a></div></footer>
 <script src="../assets/site.js"></script></body></html>
